@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    environment:
+      APP_ENVIRONMENT: local
+      APP_DEFAULT_MODEL_PROVIDER: mock
+    ports:
+      - "8000:8000"
