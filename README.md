@@ -67,6 +67,25 @@ The repository favors typed Python, small modules, explicit interfaces, determin
 └── README.md
 ```
 
+## Prerequisites
+
+Required for local development:
+
+- Python 3.11 or newer
+- Git
+- `make`
+- Internet access for the first dependency installation
+
+Optional, depending on the implementation phase:
+
+- Docker Desktop or another Docker-compatible runtime
+- AWS CLI v2 configured with a non-production profile
+- Terraform 1.6 or newer
+- Ollama or vLLM for local model experiments
+- Provider API keys for OpenAI, Anthropic, Google, or Amazon Bedrock
+
+No provider key is required for the current scaffold. The default local provider mode is `mock`.
+
 ## Local Quick Start
 
 ```bash
@@ -77,11 +96,19 @@ pytest
 uvicorn natural_language_data_analyst.api:app --reload
 ```
 
+Recommended one-command validation:
+
+```bash
+make validate
+```
+
 Health check:
 
 ```bash
 curl http://127.0.0.1:8000/healthz
 ```
+
+For a detailed local runbook, see `docs/local-development.md`.
 
 ## Configuration
 
